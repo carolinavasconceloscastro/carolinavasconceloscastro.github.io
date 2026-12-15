@@ -100,7 +100,7 @@ Un único showcase en seis capítulos. Cada página termina con un panel que lle
 | 3 · Work | `work/index.html` | Casos, reglas de anonimización y dos casos «write-up in progress» |
 | 3.1 | `work/alarm-center.html` | Prototipo funcional: ordenar líneas, abrir alertas, gráfico horario, segmento y paradas, revisar, descartar con deshacer, modo claro y oscuro. Cinco decisiones de diseño |
 | 3.2 | `work/mobility-platform.html` | Mapa interactivo de cinco productos, retos, modelo operativo, flujo de decisión, cifras de Q4 2026 e impacto |
-| 3.3 | `work/prototypes.html` | Estantería de ocho proyectos anonimizados con ilustraciones propias y un planificador de electrificación de autobuses funcional |
+| 3.3 | `work/prototypes.html` | Estantería de ocho proyectos con galerías de pantallas reales de prototipos, demos guiadas y presentaciones (anonimizadas: nombres, lugares y cifras ficticios, logos ocultos, mapas sin fondo) y un planificador de electrificación funcional |
 | 4 · Lab | `lab.html` | Simulador de alcance y demo guiada de 6 pasos |
 | 5 · Next | `contact.html` | Roles, dominios, idiomas, email con botón de copiar y LinkedIn |
 
@@ -113,6 +113,7 @@ Un único showcase en seis capítulos. Cada página termina con un panel que lle
 - Historial de `main` reducido a un único commit limpio. Ramas y propuestas antiguas eliminadas.
 - `welcometocarolina` convertido en la puerta de entrada, con la misma identidad, en lugar de una segunda web paralela.
 - Selector EN/ES/PT conservado en la puerta de entrada.
+- Pantallas reales de 6 proyectos, anonimizadas antes de capturarlas y revisadas una a una.
 - Cifras reales de Q4 2026 (2 M€ en producto, 1 M€ en proyectos) en la portada, el perfil y el caso plataforma.
 - Errores de la versión anterior corregidos (CSS del proceso, imágenes intercambiadas, errata).
 

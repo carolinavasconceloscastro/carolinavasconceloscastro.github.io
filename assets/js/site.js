@@ -38,7 +38,7 @@ const items=[
   ['Mobility platform','Case: five data products, one way of deciding','work/mobility-platform.html','Case'],
   ['Ecosystem map','Explore five products around one shared layer','work/mobility-platform.html#ecosystem','Prototype'],
   ['Q4 2026 in numbers','€2M in product and €1M in projects','work/mobility-platform.html#q4','Impact'],
-  ['Prototype shelf','Eight more anonymised projects','work/prototypes.html','More work'],
+  ['Prototype shelf','Real screens from eight anonymised projects','work/prototypes.html','More work'],
   ['Bus electrification planner','Battery, season and load against a service day','work/prototypes.html#ev-live','Prototype'],
   ['Lab','Things I build to think','lab.html','Chapter 4'],
   ['Scope slicer','What fits in this release?','lab.html#slicer','Prototype'],
