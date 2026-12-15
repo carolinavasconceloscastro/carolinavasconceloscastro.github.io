@@ -87,34 +87,42 @@ Retirado: el teléfono, el nombre del producto, las calles reales, la estética 
 3. Sin métricas inventadas: el impacto es cualitativo hasta que haya números reales.
 4. Confidencialidad visible: datos ficticios señalados donde aparecen.
 
-## 4. Rediseño
+## 4. Rediseño publicado
 
-**Estructura**
-- `index.html`
-  - Hero: nombre, rol (*Digital product strategist, product builder and creative technologist*) y tablero interactivo con 8 notas reales del caso que se ordenan en Problem / User / Prototype / Scope.
-  - Selected work: 2 casos destacados con visual y 2 marcados como «write-up in progress».
-  - Method: *I build product brains*, tres capas con artefactos y un ejemplo real por capa.
-  - Guided demo: un tour de 6 pasos con foco animado sobre el workspace del Alarm Center, el tipo de demo guiada que se usa con clientes.
-  - The lab: simulador de alcance. Cambias la capacidad del equipo y la regla de priorización (valor vs. valor por semana) y ves qué entra en la release y qué porcentaje de valor entrega cada regla.
-  - About: retrato, tres etapas profesionales, formación, idiomas y stack.
-  - Contacto.
-- `work/alarm-center.html`: problema, **prototipo funcional** (ordenar líneas por impacto o por número de alertas, abrir alertas, gráfico horario, segmento afectado, paradas, marcar como revisada, descartar con deshacer, modo claro y oscuro), cinco decisiones de diseño con su porqué, galería de los módulos originales y exploración en oscuro.
-- `work/mobility-platform.html`: mapa interactivo de los 5 productos alrededor de la capa compartida, retos, modelo operativo introducido, flujo de decisión en 6 pasos e impacto.
+Un único showcase en seis capítulos. Cada página termina con un panel que lleva al siguiente capítulo, un raíl bajo la cabecera muestra dónde estás y **Carolina OS** (⌘K, Ctrl+K o `/`) permite saltar a cualquier capítulo, caso o prototipo.
 
-**Técnica:** HTML, CSS y JavaScript sin dependencias ni build. Accesible por teclado, foco visible, `prefers-reduced-motion` respetado, responsive hasta 360px, `og:image` y favicon.
+| Capítulo | Página | Contenido |
+| --- | --- | --- |
+| Puerta de entrada | `welcometocarolina` | Saludo en inglés, español y portugués, retrato y cinco puertas a los capítulos |
+| 0 · Prologue | `index.html` | Tablero que ordena 8 notas reales del caso en Problem / User / Prototype / Scope, la historia en cinco capítulos y dos casos destacados |
+| 1 · Profile | `about.html` | Trayectoria en tres etapas, skills como sistema, iniciativas («Not just a profile. A lab.») |
+| 2 · Method | `method.html` | Las tres capas del product brain, el ciclo discovery-to-delivery y seis principios |
+| 3 · Work | `work/index.html` | Casos, reglas de anonimización y dos casos «write-up in progress» |
+| 3.1 | `work/alarm-center.html` | Prototipo funcional: ordenar líneas, abrir alertas, gráfico horario, segmento y paradas, revisar, descartar con deshacer, modo claro y oscuro. Cinco decisiones de diseño |
+| 3.2 | `work/mobility-platform.html` | Mapa interactivo de cinco productos, retos, modelo operativo, flujo de decisión e impacto |
+| 4 · Lab | `lab.html` | Simulador de alcance y demo guiada de 6 pasos |
+| 5 · Next | `contact.html` | Roles, dominios, idiomas, email con botón de copiar y LinkedIn |
 
-## 5. Pendiente de tu revisión antes de publicar
+**Técnica:** HTML, CSS y JavaScript sin dependencias ni build. Transiciones entre páginas con View Transitions donde el navegador lo soporta, accesible por teclado, foco visible, `prefers-reduced-motion` respetado, responsive hasta 360px, `og:image` y favicon.
 
-1. **Confidencialidad.** Las imágenes originales con calles reales siguen en el historial público de `main` (estaban ya publicadas). Si quieres borrarlas también de ahí, hay que reescribir el historial. Revisa además que el caso plataforma y el del Alarm Center no permitan identificar a tu empresa más de lo que quieras.
-2. **Métricas reales.** Si puedes compartir aunque sea una (tiempo de preparación de demos, ciclos de revisión, adopción), el caso plataforma gana muchísima credibilidad.
-3. **Casos 3 y 4.** Location intelligence y HMI están como «write-up in progress». Escribirlos o quitarlos.
-4. **Idiomas.** La web nueva está en inglés. El selector EN/ES/PT de welcometocarolina se puede portar en una segunda fase.
-5. **welcometocarolina.** Recomiendo redirigirlo al portfolio (un `index.html` con meta refresh) para no tener dos identidades públicas.
-6. Las fechas de la línea temporal están redondeadas a años.
+## 5. Estado
+
+**Resuelto**
+- Anonimización completa: sin nombres de producto, empresa, cliente ni lugares reales. Las imágenes se generan desde el prototipo con datos ficticios.
+- Historial de `main` reducido a un único commit limpio. Ramas y propuestas antiguas eliminadas.
+- `welcometocarolina` convertido en la puerta de entrada, con la misma identidad, en lugar de una segunda web paralela.
+- Selector EN/ES/PT conservado en la puerta de entrada.
+- Errores de la versión anterior corregidos (CSS del proceso, imágenes intercambiadas, errata).
+
+**Mejoras opcionales para el futuro**
+1. Añadir una métrica real al caso plataforma (por ejemplo, tiempo de preparación de demos).
+2. Escribir los casos Location intelligence y HMI, o retirarlos.
+3. Traducir los capítulos al español y al portugués.
+4. La PR #1 cerrada conserva una referencia interna a commits antiguos. Solo el soporte de GitHub puede eliminarla.
 
 ## Publicación
 
-La propuesta se revisó en la rama `redesign` y se fusionó en `main` el 15 de diciembre de 2026. GitHub Pages publica `main`:
+Publicado en `main` el 15 de diciembre de 2026. GitHub Pages sirve:
 
 - Portfolio: https://carolinavasconceloscastro.github.io
 - Puerta de entrada: https://carolinavasconceloscastro.github.io/welcometocarolina/
