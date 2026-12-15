@@ -84,7 +84,7 @@ Retirado: el teléfono, el nombre del producto, las calles reales, la estética 
 **Principios**
 1. Mostrar antes que describir: cada afirmación clave tiene algo que se puede tocar.
 2. Un solo momento de movimiento: el tablero del hero. El resto, quieto.
-3. Sin métricas inventadas: el impacto es cualitativo hasta que haya números reales.
+3. Solo métricas reales: las cifras de Q4 2026 son las que aporta Carolina; nada se estima ni se inventa.
 4. Confidencialidad visible: datos ficticios señalados donde aparecen.
 
 ## 4. Rediseño publicado
@@ -99,7 +99,8 @@ Un único showcase en seis capítulos. Cada página termina con un panel que lle
 | 2 · Method | `method.html` | Las tres capas del product brain, el ciclo discovery-to-delivery y seis principios |
 | 3 · Work | `work/index.html` | Casos, reglas de anonimización y dos casos «write-up in progress» |
 | 3.1 | `work/alarm-center.html` | Prototipo funcional: ordenar líneas, abrir alertas, gráfico horario, segmento y paradas, revisar, descartar con deshacer, modo claro y oscuro. Cinco decisiones de diseño |
-| 3.2 | `work/mobility-platform.html` | Mapa interactivo de cinco productos, retos, modelo operativo, flujo de decisión e impacto |
+| 3.2 | `work/mobility-platform.html` | Mapa interactivo de cinco productos, retos, modelo operativo, flujo de decisión, cifras de Q4 2026 e impacto |
+| 3.3 | `work/prototypes.html` | Estantería de ocho proyectos anonimizados con ilustraciones propias y un planificador de electrificación de autobuses funcional |
 | 4 · Lab | `lab.html` | Simulador de alcance y demo guiada de 6 pasos |
 | 5 · Next | `contact.html` | Roles, dominios, idiomas, email con botón de copiar y LinkedIn |
 
@@ -112,13 +113,13 @@ Un único showcase en seis capítulos. Cada página termina con un panel que lle
 - Historial de `main` reducido a un único commit limpio. Ramas y propuestas antiguas eliminadas.
 - `welcometocarolina` convertido en la puerta de entrada, con la misma identidad, en lugar de una segunda web paralela.
 - Selector EN/ES/PT conservado en la puerta de entrada.
+- Cifras reales de Q4 2026 (2 M€ en producto, 1 M€ en proyectos) en la portada, el perfil y el caso plataforma.
 - Errores de la versión anterior corregidos (CSS del proceso, imágenes intercambiadas, errata).
 
 **Mejoras opcionales para el futuro**
-1. Añadir una métrica real al caso plataforma (por ejemplo, tiempo de preparación de demos).
-2. Escribir los casos Location intelligence y HMI, o retirarlos.
-3. Traducir los capítulos al español y al portugués.
-4. La PR #1 cerrada conserva una referencia interna a commits antiguos. Solo el soporte de GitHub puede eliminarla.
+1. Escribir los casos Location intelligence y HMI, o retirarlos.
+2. Traducir los capítulos al español y al portugués.
+3. La PR #1 cerrada conserva una referencia interna a commits antiguos. Solo el soporte de GitHub puede eliminarla.
 
 ## Publicación
 

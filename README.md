@@ -10,10 +10,10 @@ A single showcase told in six chapters. Every page ends with a panel that leads 
 
 | Chapter | Page | What it shows |
 | --- | --- | --- |
-| 0 · Prologue | `index.html` | Structuring board, the story in five chapters, two featured cases |
+| 0 · Prologue | `index.html` | Structuring board, Q4 2026 figures, the story in five chapters, two featured cases |
 | 1 · Profile | `about.html` | Career path, skills as a system, side initiatives |
 | 2 · Method | `method.html` | Product brain layers, discovery-to-delivery loop, principles |
-| 3 · Work | `work/index.html`, `work/alarm-center.html`, `work/mobility-platform.html` | Anonymised cases with working prototypes |
+| 3 · Work | `work/index.html`, `work/alarm-center.html`, `work/mobility-platform.html`, `work/prototypes.html` | Anonymised cases with working prototypes, Q4 2026 impact figures and a shelf of eight more projects |
 | 4 · Lab | `lab.html` | Scope slicer and guided demo |
 | 5 · Next | `contact.html` | What I'm looking for and how to reach me |
 

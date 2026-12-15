@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype shelf — Carolina Vasconcelos</title>
+<meta name="claude:search" content="A shelf of eight anonymised product projects drawn as simple cobalt and magenta illustrations, from a bus electrification planner and an air-taxi network planner to a city mobility observatory and guided sales demos, followed by a working planner where battery, season and load change a bus range and daily charges.">
+<meta name="description" content="Eight anonymised product projects by Carolina Vasconcelos: planners, observatories, research prototypes, platform UX and guided demos, plus a working bus electrification planner.">
+<meta property="og:title" content="Prototype shelf — Carolina Vasconcelos">
+<meta property="og:description" content="Eight anonymised product projects by Carolina Vasconcelos: planners, observatories, research prototypes, platform UX and guided demos, plus a working bus electrification planner.">
+<meta property="og:image" content="https://carolinavasconceloscastro.github.io/assets/img/og.jpg">
+<meta name="theme-color" content="#2340c9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%232340c9'/%3E%3Ccircle cx='25' cy='25' r='6' fill='%23e5007d' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-ch="3" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>Carolina Vasconcelos</a>
+    <nav aria-label="Chapters"><a href="../about.html">Profile</a><a href="../method.html">Method</a><a href="../work/index.html" aria-current="page">Work</a><a href="../lab.html">Lab</a><a href="../contact.html">Next</a></nav>
+    <button class="os" type="button" data-os aria-label="Search Carolina OS"><span class="os-label">Search Carolina OS</span><kbd>⌘K</kbd></button>
+  </div>
+  <nav class="rail" id="rail"></nav>
+</header>
+
+<main id="main">
+<section class="opener">
+  <div class="wrap">
+    <span class="chap">Chapter 3 · More work</span>
+    <h1><span class="l"><span style="--i:0">The prototype</span></span><span class="l"><span style="--i:1">shelf.</span></span></h1>
+    <p class="lede">Eight projects from the last year. Clients, programmes and places are not named, and every drawing here is new. The first one still runs: try it.</p>
+  </div>
+</section>
+<style>
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(24px,3vw,40px) clamp(20px,2.4vw,32px)}
+.sh-art{border-radius:16px;overflow:hidden;background:var(--paper-2);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.sh:hover .sh-art{transform:translateY(-4px)}
+.sh-art svg{display:block;width:100%;height:auto}
+.sh-tag{display:inline-block;margin:16px 0 8px;font-size:14px;font-weight:700;color:var(--signal)}
+.sh h3{margin-bottom:6px}
+.sh .sh-ctx{font-weight:600;font-size:15px;margin-bottom:10px}
+.sh p{color:var(--muted);font-size:16px}
+.sh .sh-ctx{color:var(--ink)}
+.evp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.evp{grid-template-columns:minmax(0,1fr)}}
+.ev-tool{background:#fff;color:#15161c;border-radius:22px;padding:clamp(20px,3vw,32px)}
+.ev-tool label{display:block;font-weight:700;margin-bottom:4px}
+.ev-tool output{font-weight:800;color:#18299a}
+.ev-tool .ctrl{margin-bottom:16px}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.seasons button{min-height:44px;border:2px solid #15161c;background:none;border-radius:10px;font-weight:700;cursor:pointer}
+.seasons button[aria-pressed=true]{background:#15161c;color:#fff}
+.ev-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.ev-out div{background:#f1f3fb;border-radius:12px;padding:14px}
+.ev-out b{display:block;font-size:clamp(26px,3vw,36px);line-height:1;letter-spacing:-.03em}
+.ev-out span{font-size:14px;color:#555a6b}
+.route{margin-top:18px}
+.route .track{position:relative;height:14px;border-radius:7px;background:#eef1fc}
+.route .track i{position:absolute;top:0;bottom:0;left:0;border-radius:7px;background:#2340c9;transition:width .5s}
+.route .marks{position:relative;height:30px}
+.route .marks span{position:absolute;top:4px;transform:translateX(-50%);font-size:12px;font-weight:700;color:#e5007d;white-space:nowrap}
+.ev-verdict{margin:14px 0 0;font-weight:600}
+@media(max-width:520px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.ev-out{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap"><div class="shelf"><article class="sh" data-reveal style="--d:0" id="ev">
+  <div class="sh-art"><svg viewBox="0 0 400 240" role="img" aria-hidden="true"><rect width="400" height="240" fill="#2340c9"/><path d="M40 170 C110 60,180 200,250 110 S360 70,370 90" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/><rect x="150" y="70" width="110" height="56" rx="10" fill="#ffffff"/><rect x="260" y="88" width="10" height="20" rx="3" fill="#ffffff"/><rect x="160" y="80" width="62" height="36" rx="5" fill="#e5007d"/><circle cx="40" cy="170" r="10" fill="#e5007d"/><circle cx="370" cy="90" r="10" fill="#ffffff"/></svg></div>
+  <span class="sh-tag">Live below</span>
+  <h3>Electrifying a bus line</h3>
+  <p class="sh-ctx">Prototype for a municipal client</p>
+  <p>Will a battery bus survive a winter day on this route, and where does it need to charge? I’m prototyping a planner where the client enters the bus and battery, and the product adds temperature, occupancy and demand data to show range and charging needs by season.</p>
+</article><article class="sh" data-reveal style="--d:1">
+  <div class="sh-art"><svg viewBox="0 0 400 240" role="img" aria-hidden="true"><rect width="400" height="240" fill="#18299a"/><ellipse cx="110" cy="170" rx="70" ry="30" fill="#2340c9"/><ellipse cx="300" cy="150" rx="50" ry="22" fill="#2340c9"/><path d="M110 160 Q205 30 300 140" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 8"/><circle cx="110" cy="160" r="9" fill="#e5007d"/><circle cx="300" cy="140" r="9" fill="#e5007d"/><g fill="#ffffff"><rect x="196" y="70" width="22" height="8" rx="4"/><rect x="190" y="64" width="34" height="3" rx="1.5"/></g></svg></div>
+  <span class="sh-tag">Guided demo</span>
+  <h3>Planning an air-taxi network</h3>
+  <p class="sh-ctx">EU-funded research prototype</p>
+  <p>A network planner for vertical take-off air mobility between two islands. I built the guided demo, with each use case phrased as the business question an operator or authority would ask.</p>
+</article><article class="sh" data-reveal style="--d:2">
+  <div class="sh-art"><svg viewBox="0 0 400 240" role="img" aria-hidden="true"><rect width="400" height="240" fill="#ffffff"/><rect x="30" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.12"/><rect x="66" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.76"/><rect x="102" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.57"/><rect x="138" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.39"/><rect x="174" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.21"/><rect x="210" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.85"/><rect x="246" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.67"/><rect x="282" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.48"/><rect x="318" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.30"/><rect x="354" y="24" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.12"/><rect x="30" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.39"/><rect x="66" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.21"/><rect x="102" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.85"/><rect x="138" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.67"/><rect x="174" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.48"/><rect x="210" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.30"/><rect x="246" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.12"/><rect x="282" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.76"/><rect x="318" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.57"/><rect x="354" y="60" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.39"/><rect x="30" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.67"/><rect x="66" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.48"/><rect x="102" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.30"/><rect x="138" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.12"/><rect x="174" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.76"/><rect x="210" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.57"/><rect x="246" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.39"/><rect x="282" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.21"/><rect x="318" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.85"/><rect x="354" y="96" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.67"/><rect x="30" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.12"/><rect x="66" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.76"/><rect x="102" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.57"/><rect x="138" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.39"/><rect x="174" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.21"/><rect x="210" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.85"/><rect x="246" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.67"/><rect x="282" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.48"/><rect x="318" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.30"/><rect x="354" y="132" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.12"/><rect x="30" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.39"/><rect x="66" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.21"/><rect x="102" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.85"/><rect x="138" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.67"/><rect x="174" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.48"/><rect x="210" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.30"/><rect x="246" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.12"/><rect x="282" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.76"/><rect x="318" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.57"/><rect x="354" y="168" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.39"/><rect x="30" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.67"/><rect x="66" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.48"/><rect x="102" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.30"/><rect x="138" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.12"/><rect x="174" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.76"/><rect x="210" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.57"/><rect x="246" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.39"/><rect x="282" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.21"/><rect x="318" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.85"/><rect x="354" y="204" width="32" height="32" rx="4" fill="#2340c9" fill-opacity="0.67"/><rect x="250" y="130" width="120" height="84" rx="10" fill="#ffffff" stroke="#2340c9" stroke-width="2"/><rect x="264" y="174" width="12" height="28" fill="#2340c9"/><rect x="282" y="160" width="12" height="42" fill="#2340c9"/><rect x="300" y="150" width="12" height="52" fill="#e5007d"/><rect x="318" y="166" width="12" height="36" fill="#2340c9"/></svg></div>
+  <span class="sh-tag">Prototype</span>
+  <h3>A mobility observatory for cities</h3>
+  <p class="sh-ctx">Prototype with a demo deployment</p>
+  <p>One place where a city sees how people move, area by area, over time. A prototype deployed as a working demo for a European capital.</p>
+</article><article class="sh" data-reveal style="--d:0">
+  <div class="sh-art"><svg viewBox="0 0 400 240" role="img" aria-hidden="true"><rect width="400" height="240" fill="#2340c9"/><circle cx="40" cy="150" r="3" fill="#ffffff" fill-opacity=".6"/><circle cx="93" cy="187" r="5" fill="#ffffff" fill-opacity=".6"/><circle cx="146" cy="224" r="7" fill="#ffffff" fill-opacity=".6"/><circle cx="199" cy="181" r="9" fill="#ffffff" fill-opacity=".6"/><circle cx="252" cy="218" r="3" fill="#ffffff" fill-opacity=".6"/><circle cx="305" cy="175" r="5" fill="#ffffff" fill-opacity=".6"/><circle cx="358" cy="212" r="7" fill="#ffffff" fill-opacity=".6"/><circle cx="71" cy="169" r="9" fill="#ffffff" fill-opacity=".6"/><circle cx="124" cy="206" r="3" fill="#ffffff" fill-opacity=".6"/><circle cx="177" cy="163" r="5" fill="#ffffff" fill-opacity=".6"/><circle cx="230" cy="200" r="7" fill="#ffffff" fill-opacity=".6"/><circle cx="283" cy="157" r="9" fill="#ffffff" fill-opacity=".6"/><circle cx="336" cy="194" r="3" fill="#ffffff" fill-opacity=".6"/><circle cx="49" cy="151" r="5" fill="#ffffff" fill-opacity=".6"/><circle cx="102" cy="188" r="7" fill="#ffffff" fill-opacity=".6"/><circle cx="155" cy="225" r="9" fill="#ffffff" fill-opacity=".6"/><circle cx="208" cy="182" r="3" fill="#ffffff" fill-opacity=".6"/><circle cx="261" cy="219" r="5" fill="#ffffff" fill-opacity=".6"/><circle cx="314" cy="176" r="7" fill="#ffffff" fill-opacity=".6"/><circle cx="367" cy="213" r="9" fill="#ffffff" fill-opacity=".6"/><circle cx="80" cy="170" r="3" fill="#ffffff" fill-opacity=".6"/><circle cx="133" cy="207" r="5" fill="#ffffff" fill-opacity=".6"/><circle cx="186" cy="164" r="7" fill="#ffffff" fill-opacity=".6"/><circle cx="239" cy="201" r="9" fill="#ffffff" fill-opacity=".6"/><circle cx="292" cy="158" r="3" fill="#ffffff" fill-opacity=".6"/><circle cx="345" cy="195" r="5" fill="#ffffff" fill-opacity=".6"/><path d="M200 60 L120 230 L280 230 Z" fill="#e5007d" fill-opacity=".28"/><g fill="#ffffff"><rect x="182" y="52" width="36" height="12" rx="6"/><rect x="164" y="44" width="20" height="4" rx="2"/><rect x="216" y="44" width="20" height="4" rx="2"/></g></svg></div>
+  <span class="sh-tag">Product concept</span>
+  <h3>Population density for drone flights</h3>
+  <p class="sh-ctx">EU-funded research project</p>
+  <p>Drone flight approvals need to know how many people are below, in the past, now and next. The project brings dynamic population density into that risk assessment, and I built the project presentation.</p>
+</article><article class="sh" data-reveal style="--d:1">
+  <div class="sh-art"><svg viewBox="0 0 400 240" role="img" aria-hidden="true"><rect width="400" height="240" fill="#18299a"/><circle cx="200" cy="130" r="110" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2"/><circle cx="200" cy="130" r="80" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/><circle cx="200" cy="130" r="52" fill="none" stroke="#ffffff" stroke-opacity="0.44999999999999996" stroke-width="2"/><rect x="150" y="124" width="100" height="12" rx="6" fill="#ffffff"/><circle cx="200" cy="130" r="16" fill="#e5007d"/></svg></div>
+  <span class="sh-tag">Product framing</span>
+  <h3>An airport’s impact on its region</h3>
+  <p class="sh-ctx">Digital twin, awarded project</p>
+  <p>Noise, air quality and accessibility around an airport, made visible to regional authorities. I built the internal presentations and explore the product line it could grow into.</p>
+</article><article class="sh" data-reveal style="--d:2">
+  <div class="sh-art"><svg viewBox="0 0 400 240" role="img" aria-hidden="true"><rect width="400" height="240" fill="#ffffff"/><rect x="20" y="20" width="360" height="200" rx="12" fill="#eef1fc"/><rect x="20" y="20" width="84" height="200" rx="12" fill="#2340c9"/><rect x="36" y="44" width="52" height="14" rx="7" fill="#ffffff" fill-opacity="0.75"/><rect x="36" y="74" width="52" height="14" rx="7" fill="#e5007d" fill-opacity="1"/><rect x="36" y="104" width="52" height="14" rx="7" fill="#ffffff" fill-opacity="0.75"/><rect x="36" y="134" width="52" height="14" rx="7" fill="#ffffff" fill-opacity="0.75"/><rect x="36" y="164" width="52" height="14" rx="7" fill="#ffffff" fill-opacity="0.75"/><rect x="124" y="40" width="160" height="16" rx="8" fill="#18299a"/><rect x="124" y="74" width="236" height="60" rx="8" fill="#ffffff"/><rect x="124" y="146" width="112" height="56" rx="8" fill="#ffffff"/><rect x="248" y="146" width="112" height="56" rx="8" fill="#ffffff"/></svg></div>
+  <span class="sh-tag">HTML prototype</span>
+  <h3>One navigation for a product family</h3>
+  <p class="sh-ctx">Platform UX</p>
+  <p>Several products, several menus. I prototyped a unified side navigation in HTML and put it next to the engineering team’s alternative, so the decision was made on something real.</p>
+</article><article class="sh" data-reveal style="--d:0">
+  <div class="sh-art"><svg viewBox="0 0 400 240" role="img" aria-hidden="true"><rect width="400" height="240" fill="#2340c9"/><rect x="120" y="70" width="160" height="120" rx="6" fill="#18299a"/><rect x="140" y="92" width="120" height="60" rx="4" fill="#ffffff" fill-opacity=".9"/><rect x="186" y="160" width="28" height="30" fill="#e5007d"/><circle cx="30" cy="214" r="5" fill="#ffffff"/><circle cx="56" cy="220" r="5" fill="#ffffff"/><circle cx="82" cy="226" r="5" fill="#ffffff"/><circle cx="108" cy="214" r="5" fill="#ffffff"/><circle cx="134" cy="220" r="5" fill="#ffffff"/><circle cx="160" cy="226" r="5" fill="#ffffff"/><circle cx="186" cy="214" r="5" fill="#ffffff"/><circle cx="212" cy="220" r="5" fill="#ffffff"/><circle cx="238" cy="226" r="5" fill="#ffffff"/><circle cx="264" cy="214" r="5" fill="#ffffff"/><circle cx="290" cy="220" r="5" fill="#ffffff"/><circle cx="316" cy="226" r="5" fill="#ffffff"/><circle cx="342" cy="214" r="5" fill="#ffffff"/><circle cx="368" cy="220" r="5" fill="#ffffff"/></svg></div>
+  <span class="sh-tag">Feature design</span>
+  <h3>Footfall for retail decisions</h3>
+  <p class="sh-ctx">Feature for a restaurant chain client</p>
+  <p>A client wanted to know how many people pass their storefront, not just who lives nearby. Footfall becomes a new layer next to population profile and activity.</p>
+</article><article class="sh" data-reveal style="--d:1">
+  <div class="sh-art"><svg viewBox="0 0 400 240" role="img" aria-hidden="true"><rect width="400" height="240" fill="#ffffff"/><rect x="30" y="30" width="250" height="160" rx="12" fill="#0a0d16"/><rect x="48" y="50" width="70" height="120" rx="6" fill="#1b2440"/><rect x="128" y="50" width="134" height="56" rx="6" fill="#1b2440"/><rect x="128" y="114" width="134" height="56" rx="6" fill="#1b2440"/><rect x="124" y="46" width="142" height="64" rx="8" fill="none" stroke="#e5007d" stroke-width="4"/><rect x="292" y="60" width="86" height="96" rx="10" fill="#2340c9"/><rect x="304" y="76" width="50" height="8" rx="4" fill="#ffffff"/><rect x="304" y="92" width="62" height="6" rx="3" fill="#ffffff" fill-opacity=".6"/><rect x="304" y="104" width="56" height="6" rx="3" fill="#ffffff" fill-opacity=".6"/><circle cx="318" cy="136" r="6" fill="#e5007d"/><circle cx="336" cy="136" r="6" fill="#ffffff"/><circle cx="354" cy="136" r="6" fill="#ffffff"/></svg></div>
+  <span class="sh-tag">HTML demos</span>
+  <h3>Guided demos and sales mockups</h3>
+  <p class="sh-ctx">Commercial material</p>
+  <p>Interactive HTML demos and mockups I build so that sales and partners tell a product’s story without a live system, from road networks to new platform offers.</p>
+</article></div></div>
+</section>
+<section class="band field" id="ev-live">
+  <div class="wrap evp">
+    <div data-reveal>
+      <h2>Try it: electrifying a bus line</h2>
+      <p class="lede" style="margin-top:18px">The client knows the bus and the battery. The product knows the weather, how full the buses run and the timetable. Together they answer one question: how far can it go on this route, today?</p>
+      <p class="muted">Change the battery, the season and the load. Winter heating and summer cooling eat range, and the planner tells you how many top-up charges a full service day needs.</p>
+      <p class="small muted">Rebuilt with an illustrative consumption model and a fictional 24 km circular route. Not the client’s data.</p>
+    </div>
+    <div class="ev-tool" data-reveal style="--d:1">
+      <div class="ctrl"><label for="bat">Battery capacity: <output id="batOut">350 kWh</output></label><input id="bat" type="range" min="200" max="550" step="25" value="350"></div>
+      <div class="ctrl"><label id="seasonL">Season</label><div class="seasons" role="group" aria-labelledby="seasonL"></div></div>
+      <div class="ctrl"><label for="occ">Average load: <output id="occOut">Medium</output></label><input id="occ" type="range" min="0" max="2" step="1" value="1"></div>
+      <div class="ev-out">
+        <div><b id="rng">–</b><span>km range</span></div>
+        <div><b id="laps">–</b><span>laps per charge</span></div>
+        <div><b id="chg">–</b><span>top-ups per day</span></div>
+      </div>
+      <div class="route" aria-hidden="true"><div class="track"><i id="rngBar"></i></div><div class="marks" id="marks"></div></div>
+      <p class="ev-verdict" id="evVerdict" role="status"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<a class="nextch " href="../lab.html">
+  <div class="wrap"><small>Chapter 4 · Lab</small><strong>Things I build to think</strong><span>Leave the cases and play with the tools behind them.</span></div>
+</a>
+<footer class="colo">
+  <div class="wrap">
+    <div><h2>Carolina Vasconcelos</h2><p>Digital product strategist, product builder and creative technologist. Madrid, working across Europe.</p></div>
+    <div><ul><li><a href="../index.html">0. Prologue</a></li><li><a href="../about.html">1. Profile</a></li><li><a href="../method.html">2. Method</a></li><li><a href="../work/index.html">3. Work</a></li><li><a href="../lab.html">4. Lab</a></li><li><a href="../contact.html">5. Next</a></li></ul></div>
+    <div><ul><li><a href="mailto:cavacaaz@gmail.com">cavacaaz@gmail.com</a></li><li><a href="https://www.linkedin.com/in/carolinavasconceloscastro/" rel="noopener">LinkedIn</a></li><li><a href="https://carolinavasconceloscastro.github.io/welcometocarolina/">Welcome page</a></li></ul></div>
+    <p class="legal">Work shown comes from confidential environments. Companies, clients, places and data are anonymised or fictional. Built by hand in HTML, CSS and JavaScript.</p>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script>{
+const seasons=[['Winter',.42],['Spring',.06],['Summer',.28],['Autumn',.1]],loads=[['Low',0],['Medium',.08],['High',.16]];
+const LAP=24,DAY=264,BASE=1.05,USE=.8;let si=0;
+const sb=document.querySelector('.seasons');
+sb.innerHTML=seasons.map((s,i)=>`<button type="button" aria-pressed="${i===si}">${s[0]}</button>`).join('');
+const $=id=>document.getElementById(id);
+function calc(){
+  const bat=+$('bat').value,ld=loads[+$('occ').value];
+  $('batOut').textContent=bat+' kWh';$('occOut').textContent=ld[0];
+  const cons=BASE+seasons[si][1]+ld[1],range=Math.round(bat*USE/cons),laps=Math.floor(range/LAP),top=Math.max(0,Math.ceil(DAY/range)-1);
+  $('rng').textContent=range;$('laps').textContent=laps;$('chg').textContent=top;
+  $('rngBar').style.width=Math.min(100,range/DAY*100)+'%';
+  const marks=[];for(let k=1;k<=top;k++)marks.push(Math.min(98,(range*k)/DAY*100));
+  $('marks').innerHTML=marks.map(x=>`<span style="left:${x}%">Charge</span>`).join('');
+  $('evVerdict').textContent=top===0?`One charge covers the full ${DAY} km service day.`:`A ${DAY} km service day needs ${top} top-up charge${top>1?'s':''} on the route in ${seasons[si][0].toLowerCase()}.`;
+}
+sb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;si=[...sb.children].indexOf(b);sb.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===si));calc()});
+['bat','occ'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+}</script>
+</body>
+</html>
