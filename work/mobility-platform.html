@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobility platform case study — Carolina Vasconcelos</title>
+<meta name="claude:search" content="Case study of product management across a multi-product mobility intelligence SaaS platform. Visitors explore an interactive map of five data products around a shared product layer, then read the challenges, the operating model introduced and its qualitative impact.">
+<meta name="description" content="Case study: setting up a shared product operating model across five data products in a mobility-intelligence SaaS platform.">
+<meta property="og:title" content="Mobility platform case study — Carolina Vasconcelos">
+<meta property="og:description" content="Case study: setting up a shared product operating model across five data products in a mobility-intelligence SaaS platform.">
+<meta property="og:image" content="https://carolinavasconceloscastro.github.io/assets/img/og.jpg">
+<meta name="theme-color" content="#2340c9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%232340c9'/%3E%3Ccircle cx='25' cy='25' r='6' fill='%23e5007d' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-ch="3" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>Carolina Vasconcelos</a>
+    <nav aria-label="Chapters"><a href="../about.html">Profile</a><a href="../method.html">Method</a><a href="../work/index.html" aria-current="page">Work</a><a href="../lab.html">Lab</a><a href="../contact.html">Next</a></nav>
+    <button class="os" type="button" data-os aria-label="Search Carolina OS"><span class="os-label">Search Carolina OS</span><kbd>⌘K</kbd></button>
+  </div>
+  <nav class="rail" id="rail"></nav>
+</header>
+
+<main id="main">
+<section class="case-hero opener">
+  <div class="wrap">
+    <a class="crumb" href="index.html">All work</a> <span class="chap" style="margin-left:14px">Case 2 of 2</span>
+    <h1><span class="l"><span style="--i:0">Five data products,</span></span><span class="l"><span style="--i:1">one way of deciding</span></span><span class="l"><span style="--i:2">what to build</span></span></h1>
+    <p class="lede">A mobility-intelligence SaaS company had grown a family of products faster than its product practice. My job was product ownership across that ecosystem: discovery, roadmap, scope and delivery, with prototypes doing a lot of the talking.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Product manager</dd></div>
+      <div><dt>Period</dt><dd>2025 – now</dd></div>
+      <div><dt>Context</dt><dd>Mobility and location data SaaS, Europe</dd></div>
+      <div><dt>Worked with</dt><dd>Engineering, data science, UX/UI, sales</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ECOSYSTEM MAP ---------------------------------------------------->
+<style>
+.eco-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);align-items:center}
+@media(max-width:900px){.eco-wrap{grid-template-columns:minmax(0,1fr)}}
+.map{position:relative;aspect-ratio:1.25;border-radius:22px;background:var(--cobalt-deep);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map line{stroke:#c9d1ff;stroke-opacity:.35;stroke-width:2;transition:stroke-opacity .3s,stroke .3s}
+.map line.on{stroke:#e5007d;stroke-opacity:1}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28%;aspect-ratio:1;border-radius:50%;background:#fff;color:#18299a;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.15;font-size:clamp(13px,1.6vw,18px);padding:8px}
+.pn{position:absolute;transform:translate(-50%,-50%);width:30%;min-height:44px;border:2px solid rgba(255,255,255,.35);background:#2340c9;color:#fff;border-radius:12px;font-weight:700;font-size:clamp(12px,1.3vw,15px);line-height:1.2;padding:8px 10px;cursor:pointer}
+.pn[aria-pressed=true]{background:#e5007d;border-color:#e5007d}
+.info{padding:4px 0}
+.info h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.info dl{margin:20px 0 0;display:grid;gap:14px}
+.info dt{font-size:14px;color:var(--signal);font-weight:700}
+.info dd{margin:2px 0 0}
+</style>
+<section class="band tint" id="ecosystem">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2>The ecosystem</h2>
+      <p class="lede">Different users and data, one shared goal: help organisations turn mobility, population, retail and operations data into better decisions. Select a product to see what it does and what it shares.</p>
+    </div>
+    <div class="eco-wrap">
+      <div class="map" id="map">
+        <svg aria-hidden="true" id="mapLines"></svg>
+        <div class="core">Shared<br>product layer</div>
+      </div>
+      <div class="info" id="mapInfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div data-reveal class="prose">
+      <h2>Growth created complexity</h2>
+      <div>
+        <p class="lede" style="color:var(--ink)">The opportunity was not to polish isolated screens. It was to give five products a clearer way of working together.</p>
+        <ol data-reveal class="decisions" style="margin-top:28px">
+          <li><strong>A dispersed backlog</strong><p>Needs, functional decisions and priorities lived across separate workstreams, so nobody shared the same picture.</p></li>
+          <li><strong>Demos that took too long</strong><p>Each client demo needed heavy preparation because flows and key messages were rarely reusable.</p></li>
+          <li><strong>Inconsistent UX</strong><p>Products had grown different interaction patterns, levels of detail and design logic.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div data-reveal class="prose">
+      <h2>What I changed</h2>
+      <div>
+        <ol data-reveal class="decisions">
+          <li><strong>One backlog logic for every product</strong><p>Requests from clients, sales and engineering go through the same framing: problem, user, evidence, decision to support. Five products can then be compared on equal terms.</p></li>
+          <li><strong>Prototype before specifying</strong><p>When an idea is still fuzzy, I build a quick AI-assisted HTML prototype. People react to something real, edge cases appear early, and the spec gets shorter.</p></li>
+          <li><strong>A product design flow template</strong><p>Context, personas, friction points and expected outcomes in one format that design and engineering both use.</p></li>
+          <li><strong>Reusable demo narratives</strong><p>Interactive guided demos built once and reused, so the story of each product holds together in front of clients.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:f;margin-top:8px}
+.flow li{list-style:none;padding:18px 16px 0 0;border-top:3px solid var(--on-cobalt-muted);position:relative}
+.flow li::before{counter-increment:f;content:counter(f);position:absolute;top:-14px;left:0;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--cobalt-deep);display:grid;place-items:center;font-weight:800;font-size:14px}
+.flow li:last-child::before{background:var(--signal-fill);color:#fff}
+.flow b{display:block;font-size:18px;margin:8px 0 6px}
+.flow p{font-size:15px;color:var(--on-cobalt-muted);margin:0}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band field">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2>How a decision travels</h2>
+      <p class="lede">Lightweight artefacts, chosen for the decision at hand. The goal is fewer documents and better decisions, sooner.</p>
+    </div>
+    <ol data-reveal class="flow">
+      <li><b>Problem</b><p>Who it is for, the evidence, and the decision we want to improve.</p></li>
+      <li><b>User and outcome</b><p>The workflow and friction that matter before any solution.</p></li>
+      <li><b>Hypothesis</b><p>A testable direction with its assumptions written down.</p></li>
+      <li><b>Prototype</b><p>A flow, wireframe or HTML mock that people can click.</p></li>
+      <li><b>Scope</b><p>What ships now, what waits, and the trade-offs we accept.</p></li>
+      <li><b>Build and learn</b><p>Delivery with engineering, then feedback and metrics decide what is next.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 40px;border-top:2px solid var(--ink)}
+.impact div{padding:22px 0;border-bottom:1px solid var(--line)}
+.impact h3{margin-bottom:8px}
+.impact p{margin:0;color:var(--muted)}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2>Less friction, clearer direction</h2>
+      <p class="lede">The impact shows up in product clarity, team alignment, handoff quality and confidence in what gets delivered.</p>
+    </div>
+    <div data-reveal class="impact">
+      <div><h3>Less friction between teams</h3><p>Clearer user stories, flows and decision structures reduced ambiguity between product, UX/UI and development.</p></div>
+      <div><h3>Demos ready faster</h3><p>Reusable narratives and clearer flows made client presentations easier to prepare and the platform’s value easier to explain.</p></div>
+      <div><h3>A more consistent UX direction</h3><p>The design flow template gave teams one way to express context, personas, friction and expected outcomes.</p></div>
+      <div><h3>Fewer interpretation gaps</h3><p>Prototypes close to what engineering would build improved handoff quality.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band field">
+  <div class="wrap">
+    <p class="pull">A good product flow is not a set of screens. It is a shared understanding of the user, the problem, the business goal, the constraints and the decision the product has to support.</p>
+      </div>
+</section>
+
+</main>
+<a class="nextch " href="../lab.html">
+  <div class="wrap"><small>Chapter 4 · Lab</small><strong>Things I build to think</strong><span>Leave the cases and play with the tools behind them.</span></div>
+</a>
+<footer class="colo">
+  <div class="wrap">
+    <div><h2>Carolina Vasconcelos</h2><p>Digital product strategist, product builder and creative technologist. Madrid, working across Europe.</p></div>
+    <div><ul><li><a href="../index.html">0. Prologue</a></li><li><a href="../about.html">1. Profile</a></li><li><a href="../method.html">2. Method</a></li><li><a href="../work/index.html">3. Work</a></li><li><a href="../lab.html">4. Lab</a></li><li><a href="../contact.html">5. Next</a></li></ul></div>
+    <div><ul><li><a href="mailto:cavacaaz@gmail.com">cavacaaz@gmail.com</a></li><li><a href="https://www.linkedin.com/in/carolinavasconceloscastro/" rel="noopener">LinkedIn</a></li><li><a href="https://carolinavasconceloscastro.github.io/welcometocarolina/">Welcome page</a></li></ul></div>
+    <p class="legal">Work shown comes from confidential environments. Companies, clients, places and data are anonymised or fictional. Built by hand in HTML, CSS and JavaScript.</p>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script>{
+
+const P=[
+  {n:'Location intelligence',x:22,y:20,who:'Retail expansion and commercial strategy teams',does:'Site planning, catchment analysis, sales forecasting and competition analysis.',shares:'Population and footfall data, map patterns, demo narratives.'},
+  {n:'Mobility demand',x:78,y:20,who:'Transport planners and public authorities',does:'Origin-destination matrices and demand indicators from anonymised mobile data.',shares:'The core mobility data model and its documentation.'},
+  {n:'Population analytics',x:82,y:62,who:'Cities, tourism and retail analysts',does:'Presence, footfall, population profiles and behaviour patterns by area.',shares:'Area filters, time comparisons and chart conventions.'},
+  {n:'Transit performance',x:18,y:62,who:'Public transport operators and supervisors',does:'Combines ticketing, vehicle location and passenger counts to monitor demand and service quality.',shares:'Alerting patterns, like the alarm center case.'},
+  {n:'Shared mobility',x:50,y:88,who:'Shared mobility operators',does:'Demand forecasting and operational optimisation for shared services.',shares:'Forecast views and the same backlog framing as every other product.'}
+];
+const map=document.getElementById('map'),svg=document.getElementById('mapLines'),info=document.getElementById('mapInfo');
+svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');
+svg.innerHTML=P.map((p,i)=>`<line data-i="${i}" x1="50" y1="50" x2="${p.x}" y2="${p.y}" vector-effect="non-scaling-stroke"/>`).join('');
+map.insertAdjacentHTML('beforeend',P.map((p,i)=>`<button class="pn" type="button" data-i="${i}" aria-pressed="false" style="left:${p.x}%;top:${p.y}%">${p.n}</button>`).join(''));
+function pick(i){
+  map.querySelectorAll('.pn').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  svg.querySelectorAll('line').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));
+  const p=P[i];
+  info.innerHTML=`<h3>${p.n}</h3><dl><div><dt>Who uses it</dt><dd>${p.who}</dd></div><div><dt>What it does</dt><dd>${p.does}</dd></div><div><dt>What it shares with the platform</dt><dd>${p.shares}</dd></div></dl>`;
+}
+map.addEventListener('click',e=>{const b=e.target.closest('.pn');if(b)pick(+b.dataset.i)});
+pick(3);
+
+}</script>
+</body>
+</html>

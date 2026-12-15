@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarm center case study — Carolina Vasconcelos</title>
+<meta name="claude:search" content="Case study of an alarm center for transit network supervisors, with a working prototype. Visitors pick a bus line from a table ranked by passenger impact, open its alerts, and inspect an alert detail with an hourly bar chart, affected segment and top stops, in light or dark.">
+<meta name="description" content="Case study: a three-step drill-down that helps transit supervisors go from a network-wide signal to one piece of evidence. Includes a working prototype with fictional data.">
+<meta property="og:title" content="Alarm center case study — Carolina Vasconcelos">
+<meta property="og:description" content="Case study: a three-step drill-down that helps transit supervisors go from a network-wide signal to one piece of evidence. Includes a working prototype with fictional data.">
+<meta property="og:image" content="https://carolinavasconceloscastro.github.io/assets/img/og.jpg">
+<meta name="theme-color" content="#2340c9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%232340c9'/%3E%3Ccircle cx='25' cy='25' r='6' fill='%23e5007d' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-ch="3" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html"><i aria-hidden="true"></i>Carolina Vasconcelos</a>
+    <nav aria-label="Chapters"><a href="../about.html">Profile</a><a href="../method.html">Method</a><a href="../work/index.html" aria-current="page">Work</a><a href="../lab.html">Lab</a><a href="../contact.html">Next</a></nav>
+    <button class="os" type="button" data-os aria-label="Search Carolina OS"><span class="os-label">Search Carolina OS</span><kbd>⌘K</kbd></button>
+  </div>
+  <nav class="rail" id="rail"></nav>
+</header>
+
+<main id="main">
+<section class="case-hero opener">
+  <div class="wrap">
+    <a class="crumb" href="index.html">All work</a> <span class="chap" style="margin-left:14px">Case 1 of 2</span>
+    <h1><span class="l"><span style="--i:0">Where should a</span></span><span class="l"><span style="--i:1">transit supervisor</span></span><span class="l"><span style="--i:2">look first?</span></span></h1>
+    <p class="lede">An alarm center for transport network management. I designed a drill-down that takes a supervisor from a network-wide signal to one alert and the evidence behind it, in three steps. Below, the interaction model is rebuilt as a working prototype.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Product manager and product designer</dd></div>
+      <div><dt>Product</dt><dd>Transit performance analytics, B2B SaaS</dd></div>
+      <div><dt>Scope</dt><dd>Line summary, alert queue, alert detail</dd></div>
+      <div><dt>What you see here</dt><dd>Recreated visuals and fictional data</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band tint" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="wrap">
+    <div data-reveal class="prose">
+      <h2>The problem was not missing data.</h2>
+      <div>
+        <p class="lede" style="color:var(--ink)">The product already detected crowding and punctuality issues across every line, direction and time period. Supervisors were drowning in it.</p>
+        <p>The main user is a planning or service-quality supervisor, responsible for many lines in one shift. They did not need another dashboard. Their real question was simpler and harder: which line needs me first, which alert on it matters most, and what evidence explains it?</p>
+        <p>So the structure followed the question. Start broad, rank by consequence, and only show detail when it has been earned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOTYPE -------------------------------------------------------->
+<style>
+.proto-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.proto-head h2{max-width:18ch}
+.ac{--b:#f6f7fb;--s:#ffffff;--t:#14161f;--m:#5b6175;--l:#e2e5ee;--sel:#e8edff;--crit:#d92d3a;--high:#f08a24;--med:#f2c230;--low:#38a169;--occ:#2f5be0;--pun:#8a3fd1;--occbg:#e7edff;--punbg:#f3e9ff;
+  background:var(--b);color:var(--t);border-radius:20px;border:1px solid var(--l);padding:14px;font-size:14px;line-height:1.4}
+.ac.dark{--b:#0a0d16;--s:#121726;--t:#eef0f7;--m:#9aa2bb;--l:#252c43;--sel:#1b2440;--occ:#7c9cff;--pun:#c89bff;--occbg:#1a2550;--punbg:#2a1d45}
+.ac-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 6px 12px}
+.ac-bar b{font-size:16px}
+.ac-steps{display:flex;gap:6px;flex-wrap:wrap}
+.ac-steps span{padding:4px 10px;border-radius:999px;border:1px solid var(--l);color:var(--m);font-weight:600;font-size:13px}
+.ac-steps span.on{background:var(--t);color:var(--b);border-color:var(--t)}
+.ac-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.15fr);gap:12px;min-height:560px}
+@media(max-width:1000px){.ac-grid{grid-template-columns:minmax(0,1fr)}}
+.mod{background:var(--s);border:1px solid var(--l);border-radius:14px;padding:14px;display:flex;flex-direction:column;min-height:0}
+.mod h3{font-size:16px;letter-spacing:0;margin-bottom:2px}
+.mod .sub{color:var(--m);font-size:13px;margin:0 0 10px}
+.ac table{width:100%;border-collapse:collapse}
+.ac th{font-size:12px;color:var(--m);font-weight:600;text-align:left;padding:6px 4px;border-bottom:1px solid var(--l)}
+.ac th button{all:unset;cursor:pointer;font-weight:700;color:var(--occ)}
+.ac th button:focus-visible{outline:2px solid var(--occ)}
+.ac td{padding:7px 4px;border-bottom:1px solid var(--l);vertical-align:middle}
+.ac tbody tr{cursor:pointer}
+.ac tbody tr:hover{background:var(--sel)}
+.ac tbody tr[aria-selected=true]{background:var(--sel);box-shadow:inset 3px 0 0 var(--occ)}
+.ln{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--t);font-weight:800;font-size:13px}
+.cnt{display:inline-block;min-width:24px;padding:1px 6px;margin-right:3px;border-radius:999px;font-weight:700;font-size:12px;text-align:center}
+.c-crit{background:color-mix(in srgb,var(--crit) 18%,transparent);color:var(--crit)}
+.c-high{background:color-mix(in srgb,var(--high) 20%,transparent);color:color-mix(in srgb,var(--high) 80%,var(--t))}
+.c-med{background:color-mix(in srgb,var(--med) 26%,transparent);color:color-mix(in srgb,var(--med) 55%,var(--t))}
+.iss{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;margin:1px 2px 1px 0;white-space:nowrap}
+.i-occ{background:var(--occbg);color:var(--occ)}.i-pun{background:var(--punbg);color:var(--pun)}
+.pax{font-weight:700;text-align:right;white-space:nowrap}
+.alerts{display:grid;gap:8px;overflow:auto;max-height:520px;padding-right:2px}
+.al{all:unset;box-sizing:border-box;cursor:pointer;display:block;border:1px solid var(--l);border-left:4px solid var(--sev);border-radius:10px;padding:10px 12px;background:var(--s)}
+.al:focus-visible{outline:2px solid var(--occ);outline-offset:2px}
+.al[aria-current=true]{background:var(--sel)}
+.al.done{opacity:.55}
+.al .chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.al .chip{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--b);color:var(--m)}
+.al .chip.sev{background:color-mix(in srgb,var(--sev) 18%,transparent);color:var(--sev)}
+.al p{margin:0;font-weight:600;font-size:13.5px}
+.al small{color:var(--m)}
+.empty{color:var(--m);padding:24px 8px;text-align:center}
+.det h4{font-size:18px;margin:2px 0 6px}
+.det .sum{margin:0 0 12px;font-size:13.5px}
+.det h5{font-size:13px;margin:12px 0 6px;color:var(--m);font-weight:700}
+.bars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:110px;border-bottom:1px solid var(--l)}
+.bars i{display:block;border-radius:2px 2px 0 0;background:var(--high)}
+.bars i.hot{background:var(--crit)}
+.hrs{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));font-size:10px;color:var(--m);text-align:center}
+.hrs span:nth-child(odd){visibility:hidden}
+.seg{display:flex;align-items:center;margin:8px 0 2px;position:relative}
+.seg::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--low)}
+.seg i{position:relative;flex:1;display:grid;place-items:center}
+.seg i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--s);border:2px solid var(--low)}
+.seg i.hit::after{border-color:var(--crit);background:var(--crit)}
+.seg-l{display:flex;justify-content:space-between;font-size:11px;color:var(--m)}
+.stops{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.stops li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.stops b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--crit);color:#fff;font-size:11px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+.acts button,.ac-bar button{border:1px solid var(--l);background:var(--s);color:var(--t);border-radius:8px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;min-height:40px}
+.acts button.pri{background:var(--t);color:var(--b);border-color:var(--t)}
+.toast{min-height:22px;margin-top:8px;font-size:13px;color:var(--m)}
+.toast button{border:0;background:none;color:var(--occ);font-weight:700;cursor:pointer;text-decoration:underline;padding:0 4px}
+</style>
+<section class="band" id="prototype">
+  <div class="wrap">
+    <div class="proto-head">
+      <h2>Try the drill-down</h2>
+      <p class="muted" style="margin:0;max-width:52ch">Pick a line, open an alert, then mark it reviewed or dismiss it. Sort lines by passenger impact or by alert count to see why ranking mattered.</p>
+    </div>
+    <div class="ac" id="ac">
+      <div class="ac-bar">
+        <b>Alarm center</b>
+        <div class="ac-steps" aria-hidden="true"><span data-s="0" class="on">1 Line</span><span data-s="1">2 Alert</span><span data-s="2">3 Evidence</span></div>
+        <button type="button" id="acTheme" aria-pressed="false">Dark workspace</button>
+      </div>
+      <div class="ac-grid">
+        <div class="mod">
+          <h3>Alert summary by line</h3>
+          <p class="sub">Select a line to filter the alert list.</p>
+          <table>
+            <thead><tr><th>Line</th><th><button type="button" data-sort="alerts">Alerts</button></th><th>Main issues</th><th style="text-align:right"><button type="button" data-sort="pax">Impact pax</button></th></tr></thead>
+            <tbody id="acLines"></tbody>
+          </table>
+        </div>
+        <div class="mod">
+          <h3 id="acListTitle">Operational alerts</h3>
+          <p class="sub" id="acListSub"></p>
+          <div class="alerts" id="acAlerts"></div>
+          <div class="toast" id="acToast" role="status"></div>
+        </div>
+        <div class="mod det" id="acDetail" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">Fictional lines, stops and figures. The original product interface is not shown.</p>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div data-reveal class="prose">
+      <h2>Five decisions that shaped it</h2>
+      <ol data-reveal class="decisions">
+        <li><strong>Rank lines by passenger impact, not alert count.</strong><p>Ten alerts on a quiet line matter less than one on a line carrying half a million trips. Sort the summary both ways in the prototype and the queue changes completely.</p></li>
+        <li><strong>Keep the selected line visible at every step.</strong><p>Supervisors jump between lines all shift. The selection persists across the queue and the detail so they never lose their place.</p></li>
+        <li><strong>Show the main issues as chips before any detail.</strong><p>Occupancy or punctuality, and how many, are enough to decide whether to open a line at all.</p></li>
+        <li><strong>Put actions on the alert, not behind it.</strong><p>Reviewing, dismissing and opening the analysis happen from the queue, so triage stays fast.</p></li>
+        <li><strong>Give the detail three answers: when, where, which stop.</strong><p>An hourly chart shows when the problem concentrates, a segment line shows where, and a stop ranking gives an operational reference people can act on.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:28px}
+.gallery figure{margin:0}
+.gallery img{border-radius:12px;border:1px solid var(--line)}
+.gallery figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+@media(max-width:820px){.gallery{grid-template-columns:minmax(0,1fr)}}
+.darkfig{margin:32px 0 0;border-radius:18px;overflow:hidden;background:#000}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div data-reveal class="prose">
+      <h2>From modules to a workspace</h2>
+      <div>
+        <p>I first defined each module on its own, so the drill-down logic could be tested without the surrounding product chrome. Then I explored a darker direction that reads as an operations workspace, built for long shifts and wall screens.</p>
+      </div>
+    </div>
+    <div data-reveal class="gallery">
+      <figure><img src="../assets/work/alarm-summary-light.jpg" width="545" height="1019" alt="Alert summary by line, a table of lines with alert counts, main issues and passenger impact" loading="lazy"><figcaption>Step 1. Alert summary by line</figcaption></figure>
+      <figure><img src="../assets/work/alarm-alerts-light.jpg" width="521" height="1019" alt="Operational alerts for line 11, shown as cards with severity, category, horizon and status chips" loading="lazy"><figcaption>Step 2. Operational alerts</figcaption></figure>
+      <figure><img src="../assets/work/alarm-detail-light.jpg" width="597" height="1019" alt="Alert detail for line 11 with an hourly bar chart, affected segment and top affected stops" loading="lazy"><figcaption>Step 3. Alert detail</figcaption></figure>
+    </div>
+    <figure class="darkfig"><img src="../assets/work/alarm-center-dark.jpg" width="1740" height="1148" alt="Dark operations workspace with the three modules side by side" loading="lazy"></figure>
+    <p class="note" style="margin-top:12px">Every image on this page is rendered from the rebuilt prototype, with a fictional city and data.</p>
+  </div>
+</section>
+
+<section class="band field">
+  <div class="wrap">
+    <p class="pull">The design work was not the screens. It was the logic between them: from a broad operational signal to a specific issue and a next action.</p>
+      </div>
+</section>
+
+</main>
+<a class="nextch " href="mobility-platform.html">
+  <div class="wrap"><small>Chapter 3 · Case 2 of 2</small><strong>Five data products, one way of deciding</strong><span>From one module to a whole platform: the operating model behind it.</span></div>
+</a>
+<footer class="colo">
+  <div class="wrap">
+    <div><h2>Carolina Vasconcelos</h2><p>Digital product strategist, product builder and creative technologist. Madrid, working across Europe.</p></div>
+    <div><ul><li><a href="../index.html">0. Prologue</a></li><li><a href="../about.html">1. Profile</a></li><li><a href="../method.html">2. Method</a></li><li><a href="../work/index.html">3. Work</a></li><li><a href="../lab.html">4. Lab</a></li><li><a href="../contact.html">5. Next</a></li></ul></div>
+    <div><ul><li><a href="mailto:cavacaaz@gmail.com">cavacaaz@gmail.com</a></li><li><a href="https://www.linkedin.com/in/carolinavasconceloscastro/" rel="noopener">LinkedIn</a></li><li><a href="https://carolinavasconceloscastro.github.io/welcometocarolina/">Welcome page</a></li></ul></div>
+    <p class="legal">Work shown comes from confidential environments. Companies, clients, places and data are anonymised or fictional. Built by hand in HTML, CSS and JavaScript.</p>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+<script>{
+
+const stopsNames=['North Depot','Mill Street','Clock Square','Market Hall','Riverside','Old Bridge','University','Garden Row','Central Station','Orchard Park','Lighthouse','South Terminal'];
+const lines=[
+  {n:8,crit:5,high:5,med:0,occ:5,pun:5,pax:54},
+  {n:1,crit:2,high:5,med:10,occ:10,pun:7,pax:250},
+  {n:4,crit:2,high:20,med:10,occ:110,pun:2,pax:250},
+  {n:11,crit:1,high:1,med:1,occ:110,pun:0,pax:500},
+  {n:3,crit:2,high:0,med:0,occ:0,pun:2,pax:750},
+  {n:6,crit:0,high:0,med:2,occ:200,pun:0,pax:1000},
+  {n:2,crit:0,high:3,med:4,occ:3,pun:4,pax:120},
+  {n:5,crit:1,high:0,med:2,occ:2,pun:1,pax:310},
+  {n:7,crit:0,high:2,med:1,occ:0,pun:3,pax:90},
+  {n:9,crit:0,high:1,med:3,occ:4,pun:0,pax:160},
+  {n:10,crit:0,high:0,med:1,occ:1,pun:0,pax:40}
+];
+const sevs=[['Critical','--crit'],['High','--high'],['Medium','--med']];
+function rnd(seed){let s=seed;return()=>((s=(s*9301+49297)%233280)/233280)}
+function alertsFor(L){
+  const r=rnd(L.n*97),out=[],total=Math.min(6,L.crit+L.high+L.med)||1;
+  for(let i=0;i<total;i++){
+    const sev=i<L.crit?0:i<L.crit+L.high?1:2;
+    const occ=L.pun===0||(L.occ>0&&r()>.45);
+    const dir=r()>.5?'Inbound':'Outbound';
+    const share=Math.round(35+r()*30-sev*6);
+    const from=7+Math.floor(r()*6),to=from+2+Math.floor(r()*4);
+    const peak=from+Math.floor((to-from)/2);
+    const hours=Array.from({length:24},(_,h)=>{const d=Math.abs(h-peak);return Math.max(0,Math.round((28-d*4.2)+(r()*4-2)))*(h<5?0:1)});
+    const hit=new Set();const start=2+Math.floor(r()*4);for(let k=0;k<4;k++)hit.add(start+k);
+    const top=[...hit].map((s,k)=>[stopsNames[s],Math.max(20,share+7-k*5-Math.round(r()*3))]);
+    out.push({id:L.n+'-'+i,line:L.n,dir,sev,cat:occ?'Occupancy':'Punctuality',horizon:r()>.4?'Short term':'Recurring',status:i===0?'New':'Open',
+      title:occ?`Crowding above comfort threshold between ${String(from).padStart(2,'0')}:00 and ${String(to).padStart(2,'0')}:00 in the central section`:`Repeated delays over 5 min between ${String(from).padStart(2,'0')}:00 and ${String(to).padStart(2,'0')}:00`,
+      share,hours,peak,hit,top,trips:Math.round(L.pax/(i+3))});
+  }
+  return out;
+}
+const data=Object.fromEntries(lines.map(L=>[L.n,alertsFor(L)]));
+let sort='pax',sel=11,cur=null,lastDismiss=null;
+const $=id=>document.getElementById(id),ac=$('ac');
+function stepOn(s){ac.querySelectorAll('.ac-steps span').forEach(x=>x.classList.toggle('on',+x.dataset.s<=s))}
+function issues(L){return (L.occ?`<span class="iss i-occ">Occupancy ${L.occ}</span>`:'')+(L.pun?`<span class="iss i-pun">Punctuality ${L.pun}</span>`:'')}
+function fmt(k){return k>=1000?(k/1000)+'M':k+'k'}
+function renderLines(){
+  const rows=[...lines].sort((a,b)=>sort==='pax'?b.pax-a.pax:(b.crit*100+b.high*10+b.med)-(a.crit*100+a.high*10+a.med));
+  $('acLines').innerHTML=rows.map(L=>`<tr tabindex="0" data-n="${L.n}" aria-selected="${L.n===sel}"><td><span class="ln">${L.n}</span></td><td>${L.crit?`<span class="cnt c-crit">${L.crit}</span>`:''}${L.high?`<span class="cnt c-high">${L.high}</span>`:''}${L.med?`<span class="cnt c-med">${L.med}</span>`:''}</td><td>${issues(L)}</td><td class="pax">${fmt(L.pax)}</td></tr>`).join('');
+  ac.querySelectorAll('th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sort));
+}
+function renderAlerts(){
+  const list=data[sel];
+  $('acListTitle').textContent=`Operational alerts · Line ${sel}`;
+  $('acListSub').textContent=`${list.length} alert${list.length===1?'':'s'} · ordered by severity`;
+  $('acAlerts').innerHTML=list.length?list.map(a=>`<button class="al ${a.status==='Reviewed'?'done':''}" data-id="${a.id}" aria-current="${cur&&cur.id===a.id}" style="--sev:var(${sevs[a.sev][1]})"><span class="chips"><span class="chip sev">${sevs[a.sev][0]}</span><span class="chip">${a.cat}</span><span class="chip">${a.horizon}</span><span class="chip">${a.status}</span></span><p>Line ${a.line} · ${a.dir}</p><small>${a.title}</small></button>`).join(''):`<p class="empty">No open alerts on this line. Pick another line from the summary.</p>`;
+}
+function renderDetail(){
+  const d=$('acDetail');
+  if(!cur){d.innerHTML=`<h3>Alert detail</h3><p class="sub">Open an alert from the list to see the evidence behind it.</p>`;return}
+  const a=cur,max=Math.max(...a.hours);
+  d.innerHTML=`<h3>Alert detail</h3><h4>Line ${a.line} · ${a.dir}</h4>
+  <p class="sum">${a.share}% of trips exceeded the threshold on the analysed day. ${a.share+7}% of the problematic trips are concentrated in ${a.hit.size} stops of the central segment.</p>
+  <h5>Problematic trips by hour</h5>
+  <div class="bars" role="img" aria-label="Problematic trips by hour, peaking at ${a.peak}:00">${a.hours.map((v,h)=>`<i class="${v>max*.7?'hot':''}" style="height:${max?v/max*100:0}%"></i>`).join('')}</div>
+  <div class="hrs" aria-hidden="true">${a.hours.map((_,h)=>`<span>${String(h).padStart(2,'0')}</span>`).join('')}</div>
+  <h5>Affected segment</h5>
+  <div class="seg" aria-label="Affected stops shown in red">${stopsNames.map((_,i)=>`<i class="${a.hit.has(i)?'hit':''}"></i>`).join('')}</div>
+  <div class="seg-l"><span>${stopsNames[0]}</span><span>${stopsNames[stopsNames.length-1]}</span></div>
+  <h5>Top affected stops</h5>
+  <ol class="stops">${a.top.map((t,i)=>`<li><b>${i+1}</b><span>${t[0]}</span><strong>${t[1]}%</strong></li>`).join('')}</ol>
+  <div class="acts"><button class="pri" type="button" data-act="review">${a.status==='Reviewed'?'Reviewed':'Mark as reviewed'}</button><button type="button" data-act="dismiss">Dismiss</button></div>`;
+}
+function all(){renderLines();renderAlerts();renderDetail()}
+$('acLines').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;sel=+tr.dataset.n;cur=null;stepOn(1);all()});
+$('acLines').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr')){e.preventDefault();e.target.click();$('acAlerts').querySelector('.al')?.focus()}});
+ac.querySelectorAll('th button').forEach(b=>b.addEventListener('click',()=>{sort=b.dataset.sort;renderLines()}));
+$('acAlerts').addEventListener('click',e=>{const b=e.target.closest('.al');if(!b)return;cur=data[sel].find(a=>a.id===b.dataset.id);stepOn(2);renderAlerts();renderDetail()});
+$('acDetail').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!cur)return;
+  if(b.dataset.act==='review'){cur.status='Reviewed';$('acToast').textContent='Alert marked as reviewed.'}
+  if(b.dataset.act==='dismiss'){const list=data[sel],i=list.indexOf(cur);lastDismiss=[sel,i,cur];list.splice(i,1);cur=null;stepOn(1);
+    $('acToast').innerHTML='Alert dismissed. <button type="button" id="acUndo">Undo</button>'}
+  renderAlerts();renderDetail();
+});
+$('acToast').addEventListener('click',e=>{if(e.target.id!=='acUndo'||!lastDismiss)return;const[l,i,a]=lastDismiss;data[l].splice(i,0,a);lastDismiss=null;cur=a;$('acToast').textContent='Alert restored.';stepOn(2);renderAlerts();renderDetail()});
+$('acTheme').addEventListener('click',e=>{const on=ac.classList.toggle('dark');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Light workspace':'Dark workspace'});
+cur=data[11][0];stepOn(2);all();
+
+}</script>
+</body>
+</html>

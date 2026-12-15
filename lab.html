@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab — Carolina Vasconcelos</title>
+<meta name="claude:search" content="Lab chapter of a personal product showcase with working tools: a scope slicer where a capacity slider and ranking rule decide which backlog items ship now, and a six-step guided demo with an animated spotlight over a dark operations workspace.">
+<meta name="description" content="Interactive prototypes by Carolina Vasconcelos: a scope slicer for release planning and a guided product demo.">
+<meta property="og:title" content="Lab — Carolina Vasconcelos">
+<meta property="og:description" content="Interactive prototypes by Carolina Vasconcelos: a scope slicer for release planning and a guided product demo.">
+<meta property="og:image" content="https://carolinavasconceloscastro.github.io/assets/img/og.jpg">
+<meta name="theme-color" content="#2340c9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%232340c9'/%3E%3Ccircle cx='25' cy='25' r='6' fill='%23e5007d' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-ch="4" data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="index.html"><i aria-hidden="true"></i>Carolina Vasconcelos</a>
+    <nav aria-label="Chapters"><a href="about.html">Profile</a><a href="method.html">Method</a><a href="work/index.html">Work</a><a href="lab.html" aria-current="page">Lab</a><a href="contact.html">Next</a></nav>
+    <button class="os" type="button" data-os aria-label="Search Carolina OS"><span class="os-label">Search Carolina OS</span><kbd>⌘K</kbd></button>
+  </div>
+  <nav class="rail" id="rail"></nav>
+</header>
+
+<main id="main">
+<section class="opener">
+  <div class="wrap">
+    <span class="chap">Chapter 4 · Lab</span>
+    <h1><span class="l"><span style="--i:0">Things I build</span></span><span class="l"><span style="--i:1">to think.</span></span></h1>
+    <p class="lede">I think in prototypes. These are small, working tools from my day-to-day: a board that structures a messy brief, a release planner and a guided demo. All of them run in your browser.</p>
+    <div class="row" style="margin-top:8px"><a class="btn" href="#slicer">Scope slicer</a><a class="btn" href="#demo">Guided demo</a><a class="btn" href="index.html#top">Structuring board</a></div>
+  </div>
+</section><style>
+.lab{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.tool{background:#fff;color:#15161c;border-radius:22px;padding:clamp(20px,3vw,32px)}
+.ctrl{display:grid;gap:8px;margin-bottom:18px}
+.ctrl label{font-weight:700}
+.ctrl output{font-weight:800;color:#18299a}
+input[type=range]{width:100%;accent-color:#e5007d;height:44px}
+.seg{display:inline-flex;border:2px solid #15161c;border-radius:999px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:#15161c;color:#fff}
+.cap{height:14px;border-radius:7px;background:#eef1fc;overflow:hidden;margin:16px 0 6px;display:flex}
+.cap i{display:block;height:100%;background:#2340c9;transition:width .4s}
+.cap i+i{background:#e5007d}
+.feat{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.feat li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:#f1f3fb;font-size:15px;transition:background .3s,color .3s}
+.feat li.now{background:#2340c9;color:#fff}
+.feat li .v{font-weight:700;font-size:14px;white-space:nowrap}
+.feat li .tag{font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.07)}
+.feat li.now .tag{background:#e5007d;color:#fff}
+.verdict{margin-top:14px;font-weight:600}
+</style>
+<section class="band field" id="slicer">
+  <div class="wrap">
+    <div class="lab">
+      <div>
+        <h2>Scope slicer</h2>
+        <p class="lede" style="margin-top:20px">A call I make every sprint: with this much team time, what goes in now and what waits?</p>
+        <p class="muted">Move the capacity and switch the rule. Ranking by value alone favours big, important items. Ranking by value per week ships more small wins sooner. Neither is free, and seeing both on screen makes the conversation with engineering and stakeholders much shorter.</p>
+        <p class="small muted">Backlog items are based on the alarm center case. Values and estimates are illustrative.</p>
+      </div>
+      <div class="tool">
+        <div class="ctrl">
+          <label for="capacity">Team capacity this release: <output id="capOut" for="capacity">8 weeks</output></label>
+          <input id="capacity" type="range" min="4" max="20" step="1" value="8">
+        </div>
+        <div class="seg" role="group" aria-label="Ranking rule">
+          <button type="button" data-rule="value" aria-pressed="false">Highest value first</button>
+          <button type="button" data-rule="ratio" aria-pressed="true">Value per week</button>
+        </div>
+        <div class="cap" aria-hidden="true"><i id="capUsed"></i></div>
+        <p class="small" id="capText" style="margin:0;color:#555a6b"></p>
+        <ul class="feat" id="feat"></ul>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.gd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:clamp(20px,3vw,40px);align-items:center}
+@media(max-width:900px){.gd{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#0a0d16}
+.stage img{width:100%}
+.spot{position:absolute;border:3px solid #e5007d;border-radius:10px;box-shadow:0 0 0 9999px rgba(6,10,36,.62);transition:left .6s cubic-bezier(.7,0,.2,1),top .6s cubic-bezier(.7,0,.2,1),width .6s cubic-bezier(.7,0,.2,1),height .6s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.gd-card .count{font-weight:700;color:var(--signal);font-size:15px}
+.gd-card h3{font-size:clamp(22px,2.4vw,30px);margin:8px 0 10px}
+.gd-card p{color:var(--muted);min-height:5.2em}
+.dots{display:flex;gap:6px;margin:18px 0}
+.dots button{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--paper);cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:var(--signal-fill);border-color:var(--signal-fill)}
+</style>
+<section class="band tint" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <h2>A guided demo, built in the browser</h2>
+      <p class="lede">I also build interactive guided demos: the product story a sales or client team can walk through without a live system. This one tours the alarm center prototype in six steps.</p>
+    </div>
+    <div class="gd">
+      <div class="stage" id="stage">
+        <img src="assets/work/alarm-center-dark.jpg" width="1740" height="1148" alt="Dark alarm center workspace with line summary, alert queue and alert detail" loading="lazy">
+        <div class="spot" id="spot" aria-hidden="true"></div>
+      </div>
+      <div class="gd-card" aria-live="polite">
+        <span class="count" id="gdCount"></span>
+        <h3 id="gdTitle"></h3>
+        <p id="gdText"></p>
+        <div class="dots" id="gdDots" role="group" aria-label="Demo steps"></div>
+        <div class="row"><button class="btn" type="button" id="gdPrev">Back</button><button class="btn solid" type="button" id="gdNext">Next</button></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">Fictional city, lines and figures.</p>
+  </div>
+</section>
+
+</main>
+<a class="nextch " href="contact.html">
+  <div class="wrap"><small>Chapter 5 · Next</small><strong>Let’s make it buildable</strong><span>You have seen how I think and what I build. Here is what I am looking for.</span></div>
+</a>
+<footer class="colo">
+  <div class="wrap">
+    <div><h2>Carolina Vasconcelos</h2><p>Digital product strategist, product builder and creative technologist. Madrid, working across Europe.</p></div>
+    <div><ul><li><a href="index.html">0. Prologue</a></li><li><a href="about.html">1. Profile</a></li><li><a href="method.html">2. Method</a></li><li><a href="work/index.html">3. Work</a></li><li><a href="lab.html">4. Lab</a></li><li><a href="contact.html">5. Next</a></li></ul></div>
+    <div><ul><li><a href="mailto:cavacaaz@gmail.com">cavacaaz@gmail.com</a></li><li><a href="https://www.linkedin.com/in/carolinavasconceloscastro/" rel="noopener">LinkedIn</a></li><li><a href="https://carolinavasconceloscastro.github.io/welcometocarolina/">Welcome page</a></li></ul></div>
+    <p class="legal">Work shown comes from confidential environments. Companies, clients, places and data are anonymised or fictional. Built by hand in HTML, CSS and JavaScript.</p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script>{
+const backlog=[
+  ['Alert detail with hourly chart',9,4],
+  ['Line summary ranked by impact',8,3],
+  ['Mark alert as reviewed',6,1],
+  ['Filter alerts by severity',5,1],
+  ['Dismiss with a reason',4,1],
+  ['Network map of affected segments',7,6],
+  ['Email digest for supervisors',3,2],
+  ['Custom alert thresholds',6,5]
+];
+let rule='ratio';
+const cap=document.getElementById('capacity'),capOut=document.getElementById('capOut'),feat=document.getElementById('feat');
+function slice(){
+  const C=+cap.value;capOut.textContent=C+' weeks';
+  const order=[...backlog].sort((a,b)=>rule==='value'?b[1]-a[1]:(b[1]/b[2])-(a[1]/a[2]));
+  const pack=o=>{let used=0,val=0;const now=new Set();for(const f of o){if(used+f[2]<=C){used+=f[2];val+=f[1];now.add(f[0])}}return{used,val,now}};
+  const {used,val,now}=pack(order),n=now.size;
+  const other=pack([...backlog].sort((a,b)=>rule==='value'?(b[1]/b[2])-(a[1]/a[2]):b[1]-a[1]));
+  const total=backlog.reduce((s,f)=>s+f[1],0),pct=v=>Math.round(v/total*100);
+  feat.innerHTML=order.map(f=>`<li class="${now.has(f[0])?'now':''}"><span>${f[0]}</span><span class="v">value ${f[1]} · ${f[2]} wk</span><span class="tag">${now.has(f[0])?'Now':'Next'}</span></li>`).join('');
+  document.getElementById('capUsed').style.width=Math.min(100,used/C*100)+'%';
+  document.getElementById('capText').textContent=`${used} of ${C} weeks planned`;
+  document.getElementById('verdict').textContent=`${n} items ship now, ${pct(val)}% of the backlog’s value. The other rule would ship ${other.now.size} items and ${pct(other.val)}%.`;
+}
+cap.addEventListener('input',slice);
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{rule=b.dataset.rule;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));slice()}));
+slice();
+
+const tour=[
+  ['Start where the risk is','The summary ranks every line by passengers affected, so the first row is the first thing worth a supervisor’s time.',[1.3,9.3,31.3,88.7]],
+  ['Pick a line and keep it','Line 11 stays selected through every step, so jumping between lines never loses your place.',[2.6,34.9,28.7,7.1]],
+  ['Triage from the queue','Each alert shows severity, category, horizon and status up front. Enough to decide whether to open it.',[33.6,9.3,29.8,88.7]],
+  ['When does it happen?','The hourly chart shows where problematic trips concentrate across the day.',[65.7,31.2,31.7,14.4]],
+  ['Where, exactly?','The segment line and stop ranking turn a statistic into a place an operator can act on.',[65.7,62.1,31.7,11.1]],
+  ['Close the loop','Mark as reviewed or dismiss, right from the evidence. The queue updates for the next person on shift.',[65.7,89,31.7,7.1]]
+];
+let ts=0;const spot=document.getElementById('spot'),dots=document.getElementById('gdDots');
+dots.innerHTML=tour.map((t,i)=>`<button type="button" aria-label="Step ${i+1}: ${t[0]}"></button>`).join('');
+function go(i){ts=(i+tour.length)%tour.length;const t=tour[ts],r=t[2];
+  spot.style.left=(r[0]-.6)+'%';spot.style.top=(r[1]-.8)+'%';spot.style.width=(r[2]+1.2)+'%';spot.style.height=(r[3]+1.6)+'%';
+  document.getElementById('gdCount').textContent=`Step ${ts+1} of ${tour.length}`;document.getElementById('gdTitle').textContent=t[0];document.getElementById('gdText').textContent=t[1];
+  dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===ts));
+  document.getElementById('gdNext').textContent=ts===tour.length-1?'Start again':'Next';}
+document.getElementById('gdNext').addEventListener('click',()=>go(ts+1));
+document.getElementById('gdPrev').addEventListener('click',()=>go(ts-1));
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))});
+document.getElementById('stage').addEventListener('click',()=>go(ts+1));
+go(0);
+
+}</script>
+</body>
+</html>
