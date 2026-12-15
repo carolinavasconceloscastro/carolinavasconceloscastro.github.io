@@ -1,29 +1,18 @@
-# Carolina Vasconcelos · Product Manager Portfolio
+# Carolina Vasconcelos — Product strategy & innovation
 
-Personal portfolio for Carolina Vasconcelos, a Product Manager with a software engineering and UX background.
+Static GitHub Pages portfolio. The editorial homepage, selected case studies, independent Product Lab and printable public profile use a shared CSS design system and no build step.
 
-The site focuses on the way Carolina works across product discovery, rapid prototyping, scope definition, UX judgement, technical trade-offs and close collaboration with engineering. The career timeline intentionally describes capability evolution rather than listing employers.
+## Files
+- index.html — editorial portfolio and case summaries
+- cases.html — previous detailed portfolio, retained intact (including existing visual assets)
+- lab.html / lab.js — four interactive experiments; fictional inputs, deterministic logic, no external AI or APIs
+- cv.html — printable anonymised public profile with editorial/plain modes; not a formal employer-listed CV
+- portfolio.css / mark.svg — shared visual identity
+- assets/transport — existing recreated transport visuals
 
-## Capability timeline
-
-- Nov 2020 – Oct 2023 · Engineering foundation
-- Oct 2023 – Feb 2025 · UX leadership & product thinking
-- Feb 2025 – Present · Product management & discovery
-
-## Live site
-
-[carolinavasconceloscastro.github.io](https://carolinavasconceloscastro.github.io)
-
-## About
-
-This is a static HTML portfolio published with GitHub Pages. Some case studies are based on confidential corporate work, so company references are anonymised and visuals are recreated or simplified where necessary.
-
-## Structure
-
-- `index.html` — Main portfolio page
-- `assets/` — Visual assets used in anonymised case studies
-
-## Contact
-
-- Email: [cavacaaz@gmail.com](mailto:cavacaaz@gmail.com)
-- LinkedIn: [linkedin.com/in/carolinavasconceloscastro](https://www.linkedin.com/in/carolinavasconceloscastro/)
+## Review before publication
+- Validate career dates, role descriptions, and permission to show all visuals and anonymised summaries.
+- Replace or supplement the printable profile with approved CV PDF files if desired.
+- Test in a browser at mobile and desktop widths; keyboard navigation, range controls, filters, copy and print.
+- The previous content remains at cases.html; homepage retains key anchor IDs and links to the original deep dives.
+- The companion personal website is in the welcometocarolina repository; cross-site links target the intended production URLs, so merge both branches after review.
